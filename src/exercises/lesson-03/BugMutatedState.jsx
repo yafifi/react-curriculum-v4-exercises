@@ -13,8 +13,7 @@ export default function BugMutatedState() {
   let [count, setCount] = useState(0);
 
   function handleAdd() {
-    count++;
-    setCount(count);
+    setCount(count + 1);
   }
 
   return (
@@ -26,4 +25,6 @@ export default function BugMutatedState() {
 }
 
 // Explanation:
-// (Write your explanation here)
+// The original code used count++ to increment our counter variable, however react is
+// comparing the old state and new state (not the variable itself). For things to render correctly
+// we need to actually change the state count itself rather than the variable alone.

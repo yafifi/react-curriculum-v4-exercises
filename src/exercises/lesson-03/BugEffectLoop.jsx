@@ -15,10 +15,15 @@ export default function BugEffectLoop() {
 
   useEffect(() => {
     setCount(count + 1);
-  });
+  }, []);
 
   return <p>Bug 1 Count: {count}</p>;
 }
 
 // Explanation:
-// (Write your explanation here)
+// An effect runs after a page is rendered, however in our original code the effect itself
+// would call setCount and lead to rerendering of the UI. Which would then run the effect again
+// and so forth in a loop. By adding the dependency array as the second part of our useEffect function
+// call, we stop this loop from repeating. After rendering once and triggering useEffect, setCount triggers
+// a state change that re-renders the page again. This time, useEffect does not run a second time because
+// the dependecy array has no dependancies.
